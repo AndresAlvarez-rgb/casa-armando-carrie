@@ -18,9 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack binary assets
+        run: python3 scripts/unpack_assets.py
+      - name: Stage site
+        run: |
+          mkdir -p _site
+          cp -a index.html .nojekyll assets _site/
+          # Do not publish pack, scripts, README, or workflow files
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
